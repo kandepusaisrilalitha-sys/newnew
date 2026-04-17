@@ -1,0 +1,293 @@
+.page-header {
+    text-align: center;
+    padding: var(--space-2xl) var(--space-lg);
+    background: var(--gradient-fresh);
+    margin-bottom: var(--space-xl);
+}
+
+.page-header h1 {
+    background: var(--gradient-sunset);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 2.5rem;
+    margin-bottom: var(--space-sm);
+    font-weight: 800;
+}
+
+.page-header p {
+    color: var(--text-medium);
+    font-size: 1.2rem;
+}
+
+.content-section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--space-lg) var(--space-2xl);
+    display: grid;
+    grid-template-columns: 1fr 250px;
+    gap: var(--space-xl);
+}
+
+.main-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-lg);
+}
+
+.content-card {
+    background: var(--card-white);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-medium);
+    border: 2px solid var(--soft-teal);
+}
+
+.content-card h2 {
+    background: var(--gradient-ocean);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.6rem;
+    margin-bottom: var(--space-md);
+    font-weight: 700;
+}
+
+.content-card p {
+    color: var(--text-medium);
+    line-height: 1.8;
+    font-size: 1.05rem;
+    margin-bottom: var(--space-md);
+}
+
+.feature-list {
+    list-style: none;
+    margin-top: var(--space-md);
+}
+
+.feature-list li {
+    padding: var(--space-xs) 0;
+    color: var(--text-medium);
+    position: relative;
+    padding-left: var(--space-lg);
+}
+
+.feature-list li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--emerald-green-dark);
+    font-weight: bold;
+}
+
+.campus-hero {
+    background: var(--gradient-summer);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-lg);
+}
+
+.campus-stats {
+    display: flex;
+    justify-content: space-around;
+    gap: var(--space-md);
+    flex-wrap: wrap;
+}
+
+.stat-box {
+    text-align: center;
+    background: rgba(255, 255, 255, 0.9);
+    padding: var(--space-lg);
+    border-radius: var(--radius-md);
+    min-width: 120px;
+}
+
+.stat-number {
+    display: block;
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--sky-blue-dark);
+}
+
+.stat-label {
+    color: var(--text-medium);
+    font-size: 0.9rem;
+}
+
+.faculty-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--space-md);
+    margin-top: var(--space-md);
+}
+
+.faculty-item {
+    background: var(--bg-light-purple);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+}
+
+.faculty-item h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--space-xs);
+}
+
+.faculty-item p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin: 0;
+}
+
+.sidebar {
+    position: sticky;
+    top: 100px;
+    height: fit-content;
+}
+
+.sidebar-section {
+    background: var(--card-white);
+    padding: var(--space-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-soft);
+    border: 2px solid var(--lavender-purple);
+}
+
+.sidebar-section h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--space-md);
+    font-weight: 700;
+}
+
+.quick-links {
+    list-style: none;
+}
+
+.quick-links li {
+    margin-bottom: var(--space-sm);
+}
+
+.quick-links a {
+    color: var(--text-medium);
+    text-decoration: none;
+    padding: var(--space-xs) var(--space-sm);
+    display: block;
+    border-radius: var(--radius-sm);
+    transition: all var(--transition-medium);
+}
+
+.quick-links a:hover {
+    color: var(--text-dark);
+    background: var(--bg-light-purple);
+    transform: translateX(5px);
+}
+
+@media (max-width: 900px) {
+    .content-section {
+        grid-template-columns: 1fr;
+    }
+    
+    .sidebar {
+        position: static;
+    }
+    
+    .faculty-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .page-header h1 {
+        font-size: 2rem;
+    }
+    
+    .content-card {
+        padding: var(--space-md);
+    }
+    
+    .campus-stats {
+        flex-direction: column;
+    }
+}
+
+.learn-more-btn {
+    display: inline-block;
+    background: var(--gradient-ocean);
+    color: var(--text-white);
+    padding: 0.6rem 1.2rem;
+    text-decoration: none;
+    border-radius: var(--radius-md);
+    font-weight: 600;
+    margin-top: var(--space-sm);
+    margin-bottom: var(--space-md);
+    transition: all var(--transition-medium);
+}
+
+.learn-more-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-glow-blue);
+}
+
+.about-section {
+    background: var(--card-white);
+    padding: var(--space-xl);
+    border-radius: var(--radius-lg);
+    margin-bottom: var(--space-lg);
+    box-shadow: var(--shadow-soft);
+    border: 2px solid var(--soft-teal);
+}
+
+.about-section h2 {
+    background: var(--gradient-sunshine);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    font-size: 1.8rem;
+    margin-bottom: var(--space-md);
+    font-weight: 700;
+}
+
+.about-section p {
+    color: var(--text-medium);
+    line-height: 1.8;
+    font-size: 1.05rem;
+}
+
+.icon {
+    font-size: 1.5rem;
+    margin-right: var(--space-xs);
+}
+
+.features-grid, .faculty-list, .all-features, .courses-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--space-md);
+    margin-top: var(--space-lg);
+}
+
+.feature-card, .faculty-card, .feature-item, .course-card {
+    background: var(--bg-light-purple);
+    padding: var(--space-md);
+    border-radius: var(--radius-md);
+    text-align: center;
+    transition: all var(--transition-medium);
+}
+
+.feature-card:hover, .faculty-card:hover, .feature-item:hover, .course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-glow-purple);
+}
+
+.feature-card h3, .faculty-card h3, .feature-item h3, .course-card h3 {
+    color: var(--text-dark);
+    margin-bottom: var(--space-xs);
+    font-weight: 600;
+}
+
+.feature-card p, .faculty-card p, .feature-item p, .course-card p {
+    color: var(--text-medium);
+    font-size: 0.9rem;
+    margin: 0;
+}

@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vote - VRS & YRN College</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <nav class="navbar">
+        <div class="logo">VRS & YRN College</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/candidates">Candidates</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/register">Register</a></li>
+            <li><a href="/student-login">Student Login</a></li>
+            <li><a href="/login" class="admin-btn">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header">
+        <h1 class="text-gradient">Cast Your Vote</h1>
+        <p>Select your candidates carefully</p>
+        <span class="badge badge-primary">Step 2 of 2</span>
+    </section>
+
+    <section class="voting-content">
+        <form id="votingForm">
+            <div id="positions-container"></div>
+            <button type="submit" class="cast-vote-btn">Cast Your Vote</button>
+        </form>
+    </section>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2>🎉 Congratulations!</h2>
+            <p>Your vote has been cast successfully.</p>
+            <button onclick="returnToHome()">Return to Home</button>
+        </div>
+    </div>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content error">
+            <h2>Error</h2>
+            <p id="errorMessage">Something went wrong.</p>
+            <button onclick="closeModal('errorModal')">OK</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 VRS & YRN College. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/voting.js"></script>
+</body>
+</html>

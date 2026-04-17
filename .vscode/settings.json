@@ -1,0 +1,16 @@
+{
+    "sqltools.connections": [
+        {
+            "ssh": "Disabled",
+            "previewLimit": 50,
+            "server": "localhost",
+            "port": 5432,
+            "driver": "PostgreSQL",
+            "name": "postgres",
+            "database": "campus_democracy",
+            "username": "postgres",
+            "password": "navya",
+            "connectionTimeout": 30
+        }
+    ]
+}

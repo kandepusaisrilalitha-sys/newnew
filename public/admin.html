@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - VRS & YRN College</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <nav class="navbar admin-navbar">
+        <div class="logo">VRS & YRN College - Admin</div>
+        <ul class="nav-links">
+            <li><a href="/" onclick="adminLogout()">Logout</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header admin-header">
+        <h1 class="text-gradient">Admin Dashboard</h1>
+        <p>Manage Elections</p>
+        <span id="electionStatus" class="badge badge-primary">Loading...</span>
+    </section>
+
+    <section class="admin-dashboard">
+        <div class="dashboard-stats">
+            <div class="stat-card">
+                <h3>Total Registered Users</h3>
+                <div class="stat-number" id="totalUsers">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Total Votes Cast</h3>
+                <div class="stat-number" id="totalVotes">0</div>
+            </div>
+            <div class="stat-card">
+                <h3>Voted / Total</h3>
+                <div class="stat-number" id="votedStats">0 / 0</div>
+            </div>
+        </div>
+
+        <div class="admin-controls">
+            <div class="control-card">
+                <h3>Election Control</h3>
+                <div class="control-buttons">
+                    <button id="toggleElectionBtn" class="btn btn-primary" onclick="toggleElection()">
+                        Start Election
+                    </button>
+                </div>
+            </div>
+
+            <div class="control-card">
+                <h3>Add Candidate</h3>
+                <form id="addCandidateForm" class="control-form">
+                    <input type="text" id="candidateName" placeholder="Candidate Name" required>
+                    <select id="candidatePosition" required>
+                        <option value="">Select Position</option>
+                        <option value="Student Union President">Student Union President</option>
+                        <option value="Sports President">Sports President</option>
+                        <option value="Culturals President">Culturals President</option>
+                        <option value="Academics President">Academics President</option>
+                    </select>
+                    <button type="submit" class="btn btn-secondary">Add Candidate</button>
+                </form>
+            </div>
+
+            <div class="control-card">
+                <h3>Reset Votes</h3>
+                <p class="warning-text">Warning: This will reset all votes and allow users to vote again.</p>
+                <button class="btn btn-danger" onclick="resetVotes()">Reset All Votes</button>
+            </div>
+
+            <div class="control-card">
+                <h3>Manage Election</h3>
+                <p class="warning-text">Warning: This will delete all candidates and reset the election.</p>
+                <button class="btn btn-danger" onclick="clearCandidates()">Clear Candidates</button>
+                <button class="btn btn-danger" onclick="stopElection()">Stop Election</button>
+            </div>
+        </div>
+
+        <div class="results-section">
+            <h2>Live Election Results</h2>
+            <button class="refresh-btn" onclick="loadResults()">Refresh Results</button>
+            
+            <div id="resultsContainer">
+                <div class="position-result">
+                    <h3>Student Union President</h3>
+                    <div class="candidate-result" id="sup-results"></div>
+                </div>
+                
+                <div class="position-result">
+                    <h3>Sports President</h3>
+                    <div class="candidate-result" id="sports-results"></div>
+                </div>
+                
+                <div class="position-result">
+                    <h3>Culturals President</h3>
+                    <div class="candidate-result" id="culturals-results"></div>
+                </div>
+                
+                <div class="position-result">
+                    <h3>Academics President</h3>
+                    <div class="candidate-result" id="academics-results"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 VRS & YRN College. All Rights Reserved.</p>
+    </footer>
+
+    <div id="adminModal" class="modal">
+        <div class="modal-content">
+            <h2 id="adminModalTitle">Success</h2>
+            <p id="adminModalMessage">Operation completed successfully.</p>
+            <button onclick="closeAdminModal()">OK</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let electionActive = false;
+
+        async function checkAuth() {
+            try {
+                const response = await fetch('/api/admin/stats', { credentials: 'same-origin' });
+                const data = await response.json();
+                if (!data.success) {
+                    window.location.href = '/login';
+                }
+            } catch (error) {
+                window.location.href = '/login';
+            }
+        }
+
+        async function loadStats() {
+            try {
+                const response = await fetch('/api/admin/stats', { credentials: 'same-origin' });
+                const data = await response.json();
+                if (data.success) {
+                    document.getElementById('totalUsers').textContent = data.data.totalUsers;
+                    document.getElementById('totalVotes').textContent = data.data.totalVotes;
+                    document.getElementById('votedStats').textContent = `${data.data.votedUsers} / ${data.data.totalUsers}`;
+                    electionActive = data.data.isActive;
+                    updateElectionButton();
+                }
+            } catch (error) {
+                console.error('Error loading stats:', error);
+            }
+        }
+
+        function updateElectionButton() {
+            const btn = document.getElementById('toggleElectionBtn');
+            const status = document.getElementById('electionStatus');
+            if (electionActive) {
+                btn.textContent = 'Stop Election';
+                btn.classList.remove('btn-primary');
+                btn.classList.add('btn-danger');
+                status.textContent = 'Active';
+                status.className = 'badge badge-success';
+            } else {
+                btn.textContent = 'Start Election';
+                btn.classList.remove('btn-danger');
+                btn.classList.add('btn-primary');
+                status.textContent = 'Inactive';
+                status.className = 'badge badge-primary';
+            }
+        }
+
+        async function toggleElection() {
+            try {
+                const response = await fetch('/api/admin/toggle-election', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ isActive: !electionActive })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showAdminModal('Success', data.message);
+                    electionActive = !electionActive;
+                    updateElectionButton();
+                    loadStats();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function loadResults() {
+            try {
+                const response = await fetch('/api/results', { credentials: 'same-origin' });
+                const data = await response.json();
+                
+                if (data.success) {
+                    const supResults = data.data.filter(r => r.position === 'Student Union President');
+                    const sportsResults = data.data.filter(r => r.position === 'Sports President');
+                    const culturalsResults = data.data.filter(r => r.position === 'Culturals President');
+                    const academicsResults = data.data.filter(r => r.position === 'Academics President');
+                    
+                    displayResults('sup-results', supResults);
+                    displayResults('sports-results', sportsResults);
+                    displayResults('culturals-results', culturalsResults);
+                    displayResults('academics-results', academicsResults);
+                }
+                
+                loadStats();
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function displayResults(containerId, candidates) {
+            const container = document.getElementById(containerId);
+            container.innerHTML = '';
+            
+            if (candidates.length === 0) {
+                container.innerHTML = '<p class="no-data">No candidates available</p>';
+                return;
+            }
+            
+            candidates.forEach(candidate => {
+                const div = document.createElement('div');
+                div.className = 'candidate-result';
+                div.innerHTML = `
+                    <span class="candidate-name">${candidate.candidate_name}</span>
+                    <span class="vote-count">${candidate.vote_count} votes</span>
+                `;
+                container.appendChild(div);
+            });
+        }
+
+        document.getElementById('addCandidateForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('candidateName').value;
+            const position = document.getElementById('candidatePosition').value;
+            
+            try {
+                const response = await fetch('/api/admin/add-candidate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ name, position })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showAdminModal('Success', data.message);
+                    document.getElementById('candidateName').value = '';
+                    document.getElementById('candidatePosition').value = '';
+                    loadResults();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        });
+
+        async function resetVotes() {
+            if (!confirm('Are you sure you want to reset all votes? This cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/reset-votes', {
+                    method: 'POST',
+                    credentials: 'same-origin'
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showAdminModal('Success', data.message);
+                    loadResults();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        async function clearCandidates() {
+            if (!confirm('Are you sure you want to delete all candidates? This cannot be undone.')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/clear-candidates', {
+                    method: 'POST',
+                    credentials: 'same-origin'
+                });
+                console.log('Response status:', response.status);
+                const data = await response.json();
+                console.log('Response data:', data);
+                if (data.success) {
+                    showAdminModal('Success', data.message);
+                    loadResults();
+                } else {
+                    showAdminModal('Error', data.message || 'Failed to clear candidates');
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                showAdminModal('Error', 'An error occurred: ' + error.message);
+            }
+        }
+
+        async function stopElection() {
+            if (!confirm('Are you sure you want to stop the election?')) {
+                return;
+            }
+            
+            try {
+                const response = await fetch('/api/admin/toggle-election', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify({ isActive: false })
+                });
+                const data = await response.json();
+                if (data.success) {
+                    showAdminModal('Success', 'Election has been stopped');
+                    electionActive = false;
+                    updateElectionButton();
+                    loadStats();
+                }
+            } catch (error) {
+                console.error('Error:', error);
+            }
+        }
+
+        function showAdminModal(title, message) {
+            document.getElementById('adminModalTitle').textContent = title;
+            document.getElementById('adminModalMessage').textContent = message;
+            showModal('adminModal');
+        }
+
+        function closeAdminModal() {
+            closeModal('adminModal');
+        }
+
+        function adminLogout() {
+            localStorage.removeItem('adminLoggedIn');
+            fetch('/api/logout', { method: 'POST' });
+            window.location.href = '/';
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            checkAuth().then(() => {
+                loadStats();
+                loadResults();
+            });
+        });
+
+        setInterval(() => {
+            loadStats();
+            loadResults();
+        }, 30000);
+    </script>
+</body>
+</html>

@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register - VRS & YRN College</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <nav class="navbar">
+        <div class="logo">VRS & YRN College</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/candidates">Candidates</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/register" class="active">Register</a></li>
+            <li><a href="/student-login">Student Login</a></li>
+            <li><a href="/login" class="admin-btn">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header">
+        <h1 class="text-gradient">Register to Vote</h1>
+        <p>Enter your details to participate in the election</p>
+        <span class="badge badge-primary">Step 1 of 2</span>
+    </section>
+
+    <section class="form-content">
+        <form id="registerForm" class="register-form glass">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <input type="text" id="name" name="name" required placeholder="Enter your full name">
+            </div>
+            
+            <div class="form-group">
+                <label for="class">Class</label>
+                <select id="class" name="class" required>
+                    <option value="">Select your class</option>
+                    <option value="XI-A">XI-A</option>
+                    <option value="XI-B">XI-B</option>
+                    <option value="XI-C">XI-C</option>
+                    <option value="XII-A">XII-A</option>
+                    <option value="XII-B">XII-B</option>
+                    <option value="XII-C">XII-C</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="rollNumber">Roll Number</label>
+                <input type="text" id="rollNumber" name="rollNumber" required placeholder="Enter your roll number">
+            </div>
+            
+            <div class="form-group">
+                <label for="gender">Gender</label>
+                <select id="gender" name="gender" required>
+                    <option value="">Select gender</option>
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            
+            <div class="form-group">
+                <label for="mobile">Mobile Number</label>
+                <input type="tel" id="mobile" name="mobile" required placeholder="Enter your mobile number" pattern="[0-9]{10}">
+            </div>
+            
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required placeholder="Enter your email">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Create a password (min 6 characters)" minlength="6">
+            </div>
+            
+            <button type="submit" class="submit-btn">Register</button>
+            
+            <p class="login-link">Already have an account? <a href="/student-login">Login here</a></p>
+        </form>
+    </section>
+
+    <footer class="footer">
+        <p>&copy; 2024 VRS & YRN College. All Rights Reserved.</p>
+    </footer>
+
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <h2>Registration Successful!</h2>
+            <p>You can now proceed to vote.</p>
+            <button onclick="redirectToVoting()">Go to Voting</button>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/register.js"></script>
+</body>
+</html>

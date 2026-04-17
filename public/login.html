@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Login - VRS & YRN College</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <div class="floating-shapes">
+        <div class="shape shape-1"></div>
+        <div class="shape shape-2"></div>
+        <div class="shape shape-3"></div>
+    </div>
+    <nav class="navbar">
+        <div class="logo">VRS & YRN College</div>
+        <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/about">About Us</a></li>
+            <li><a href="/candidates">Candidates</a></li>
+            <li><a href="/contact">Contact Us</a></li>
+            <li><a href="/register">Register</a></li>
+            <li><a href="/student-login">Student Login</a></li>
+            <li><a href="/login" class="active admin-btn">Admin</a></li>
+        </ul>
+    </nav>
+
+    <section class="page-header admin-header">
+        <h1 class="text-gradient">Admin Login</h1>
+        <p>Restricted Access - Administrators Only</p>
+        <span class="badge badge-primary">Secure</span>
+    </section>
+
+    <section class="form-content">
+        <form id="loginForm" class="login-form glass">
+            <div class="form-group">
+                <label for="email">Admin Email</label>
+                <input type="email" id="email" name="email" required placeholder="Enter admin email" autocomplete="off">
+            </div>
+            
+            <div class="form-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required placeholder="Enter password" autocomplete="off">
+            </div>
+            
+            <button type="submit" class="submit-btn">Admin Login</button>
+            
+            <p class="security-notice">🔒 This area is restricted to authorized administrators only.</p>
+            <p class="register-link">Student? <a href="/student-login">Login here</a></p>
+        </form>
+    </section>
+
+    <div id="errorModal" class="modal">
+        <div class="modal-content error">
+            <h2>Access Denied</h2>
+            <p id="errorMessage">Invalid credentials.</p>
+            <button onclick="closeModal('errorModal')">OK</button>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2024 VRS & YRN College. All Rights Reserved.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/login.js"></script>
+</body>
+</html>
